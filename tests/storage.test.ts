@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { TypingSession } from '../content/typing-session';
 import { STORAGE_KEYS } from '../shared/constants';
 import { computeStats } from '../shared/metrics';
-import { writeSession } from '../shared/storage';
+import { clearSavedSessions, readLiveSnapshot, writeSession } from '../shared/storage';
 import type { SessionRecord } from '../shared/types';
 
 function session(id: string, text: string): SessionRecord {
@@ -72,4 +72,26 @@ it('reports a general storage failure without retrying as a quota failure', asyn
     'unavailable',
   );
   expect(set).toHaveBeenCalledTimes(1);
+});
+
+it('does not restore a snapshot when a history clear is already queued', async () => {
+  const tabId = 42;
+  const page = 'https://chatgpt.com/c/test';
+  const key = `${STORAGE_KEYS.live}:${tabId}`;
+  const entries = new Map([[key, { page, snapshot: { endedAt: Date.now() } }]]);
+  vi.stubGlobal('chrome', {
+    storage: {
+      local: { set: vi.fn().mockResolvedValue(undefined) },
+      session: {
+        get: async (name: string | null) =>
+          name === null ? Object.fromEntries(entries) : { [name]: entries.get(name) },
+        remove: async (keys: string[]) => keys.forEach((name) => entries.delete(name)),
+      },
+    },
+  });
+
+  const clear = clearSavedSessions();
+  const reload = readLiveSnapshot(tabId, page);
+  await clear;
+  expect(await reload).toBeNull();
 });
