@@ -87,6 +87,7 @@
             "softwareVersion": "0.4.3",
             "description": "A local-only Chrome extension that measures how fast you turn a thought into text in ChatGPT. Think WPM, flow WPM and a printed receipt.",
             "url": "https://fastfingaz.loftwah.com/",
+            "installUrl": "https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb",
             "downloadUrl": "https://github.com/loftwah/fastfingaz/releases/latest",
             "codeRepository": "https://github.com/loftwah/fastfingaz",
             "privacyPolicy": "https://fastfingaz.loftwah.com/privacy",
@@ -145,7 +146,7 @@
                 "name": "Does it work outside ChatGPT?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Not yet. The 0.3.x builds attach to chatgpt.com. A per-tab mode for other text boxes is on the roadmap; it needs a separate permission and a generic end-of-run adapter."
+                  "text": "Fastfingaz measures typing only in the ChatGPT composer."
                 }
               },
               {
@@ -153,7 +154,7 @@
                 "name": "Is it free?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. The early build is free and MIT licensed. There is no account, subscription or server."
+                  "text": "Yes. Fastfingaz is free and MIT licensed. It requires no Fastfingaz account or subscription."
                 }
               }
             ]
@@ -189,8 +190,8 @@
         </nav>
         <div class="header-actions">
           <a class="button ghost" href="https://github.com/loftwah/fastfingaz">GitHub ↗</a>
-          <a class="button" href="https://github.com/loftwah/fastfingaz/releases/latest"
-            >Get the extension <span class="arrow">↓</span></a
+          <a class="button" href="https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb"
+            >Add to Chrome <span class="arrow" aria-hidden="true">↗</span></a
           >
         </div>
       </div>
@@ -209,12 +210,11 @@
               <span class="dot" aria-hidden="true"></span>
               <span>CHROME MV3</span>
               <span>v0.4.3</span>
-              <span>EARLY BUILD</span>
               <span>LOCAL ONLY</span>
             </div>
             <div class="actions">
-              <a class="button" href="https://github.com/loftwah/fastfingaz/releases/latest"
-                >Download the extension <span class="arrow">↓</span></a
+              <a class="button" href="https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb"
+                >Add to Chrome <span class="arrow" aria-hidden="true">↗</span></a
               >
               <a class="button ghost" href="/metrics">Read the method <span class="arrow">→</span></a>
             </div>
@@ -295,10 +295,9 @@
         <div class="steps">
           <div class="step">
             <span class="n">01 / INSTALL</span>
-            <h3>Load the unpacked extension.</h3>
+            <h3>Install Fastfingaz in Chrome.</h3>
             <p>
-              Download the latest release, unzip it, and load the folder from
-              <code>chrome://extensions</code>. No account, no server.
+              Choose <strong>Add to Chrome</strong> on the Chrome Web Store listing.
             </p>
           </div>
           <div class="step">
@@ -446,15 +445,13 @@
           <details>
             <summary>Does it work outside ChatGPT?</summary>
             <p>
-              Not yet. The 0.3.x builds attach to chatgpt.com. A per-tab mode for other text boxes is
-              on the roadmap; it needs a separate permission and a generic end-of-run adapter.
+              Fastfingaz measures typing only in the ChatGPT composer.
             </p>
           </details>
           <details>
             <summary>Is it free?</summary>
             <p>
-              Yes. The early build is free and MIT licensed. There is no account, subscription or
-              server.
+              Yes. Fastfingaz is free and MIT licensed. It requires no Fastfingaz account or subscription.
             </p>
           </details>
         </div>
@@ -465,32 +462,32 @@
         <div class="section-head">
           <span class="margin-label">Install</span>
           <div>
-            <h2 id="install-title">An early build, measured honestly.</h2>
+            <h2 id="install-title">Install Fastfingaz.</h2>
             <p class="intro">
-              v0.4.3 is an early build. Load it unpacked from the release zip; the Chrome Web Store
-              listing is being prepared. There are no testimonials or benchmarks on this page
-              because there are no users to quote yet.
+              Get Fastfingaz free from the Chrome Web Store. It works in Chrome 116 or newer.
             </p>
           </div>
         </div>
         <div class="install">
           <div>
-            <h3>Chrome MV3. WXT. TypeScript. Canvas.</h3>
+            <h3>Install from a ZIP</h3>
             <p>
-              The HUD, the receipt and all three card formats are drawn locally. The extension has
-              no network code and no new permissions.
+              For an unpacked install, download and unzip the latest release ZIP from GitHub.
+              Turn on Developer mode at <code>chrome://extensions</code>, choose
+              <strong>Load unpacked</strong>, and select the folder containing <code>manifest.json</code>.
             </p>
           </div>
           <div class="actions">
-            <a class="button" href="https://github.com/loftwah/fastfingaz/releases/latest"
-              >Download v0.4.3 <span class="arrow">↓</span></a
+            <a class="button" href="https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb"
+              >Add to Chrome <span class="arrow" aria-hidden="true">↗</span></a
             >
-            <a class="button ghost" href="/changelog">Changelog <span class="arrow">→</span></a>
+            <a class="button ghost" href="https://github.com/loftwah/fastfingaz/releases/latest"
+              >GitHub releases <span class="arrow" aria-hidden="true">↗</span></a
+            >
           </div>
         </div>
         <p class="install-note">
-          Requires Chrome 116 or newer. Source: github.com/loftwah/fastfingaz. MIT licensed. Geist is
-          bundled under the SIL Open Font License.
+          Fastfingaz is MIT licensed. Geist is bundled under the SIL Open Font License.
         </p>
       </section>
     </main>

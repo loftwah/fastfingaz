@@ -7,6 +7,7 @@
 <p align="center"><strong>A typing instrument for thoughts.</strong></p>
 
 <p align="center">
+  <a href="https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb">Add to Chrome</a> ·
   <a href="https://fastfingaz.loftwah.com">Live site</a> ·
   Chrome MV3 ·
   <a href="docs/METRICS.md">how the metrics work</a> ·
@@ -32,7 +33,7 @@ reading in THINKING, and the idle state shows your last, best and rolling averag
 break, the pause button (or <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd>) freezes both clocks,
 holds the display and excludes the pause from the final session; typing resumes automatically.
 
-**Live:** https://fastfingaz.loftwah.com · **Current build:** v0.4.3 (early, unpacked install)
+**Current store version** v0.4.3
 
 ## The instrument
 
@@ -82,6 +83,21 @@ is the honest replacement. The formulas, eligibility gates and limitations are i
 
 ## Install
 
+Open Fastfingaz in the [Chrome Web Store](https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb)
+and choose **Add to Chrome**. Fastfingaz requires Chrome 116 or newer.
+
+Open [chatgpt.com](https://chatgpt.com), start a new chat, and type a real prompt. The HUD docks in
+the bottom gutter. Send the message to get a receipt. **Share card** opens the format sheet. Toggle
+the HUD any time with <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>.
+
+### Install an unpacked build
+
+Unzip the [latest GitHub release](https://github.com/loftwah/fastfingaz/releases/latest), open
+`chrome://extensions`, enable Developer mode, then choose **Load unpacked** and select the extracted
+folder containing `manifest.json`.
+
+### Build from source
+
 ```bash
 git clone https://github.com/loftwah/fastfingaz.git
 cd fastfingaz
@@ -104,13 +120,6 @@ The raw build lives in `.output/`, which macOS hides because it starts with a do
 load it directly, press <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> in the file picker and paste
 `/Users/YOU/gits/fastfingaz/.output/chrome-mv3`; <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>.</kbd>
 toggles hidden folders in Finder.
-
-Prefer a packaged download? Grab the
-[latest release](https://github.com/loftwah/fastfingaz/releases/latest), unzip it, and load the folder.
-
-Open [chatgpt.com](https://chatgpt.com), start a new chat, and type a real prompt. The HUD docks in
-the bottom gutter. Send the message to get a receipt; **Share card** opens the format sheet. Toggle
-the HUD any time with <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>.
 
 ## Screenshots
 
@@ -261,7 +270,6 @@ See [testing and release](AGENTS.md#testing-and-release) for the two-minute budg
   Manual sizes may overlap the conversation.
 - Chrome only for now. The measurement core is host-agnostic; WXT makes Firefox a realistic next
   target.
-- The Chrome Web Store listing has not been submitted. Three sample captures are ready for review. Real ChatGPT captures still need an install and a recording pass.
 
 ## Roadmap
 
