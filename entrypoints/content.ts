@@ -1,6 +1,7 @@
 import { defineContentScript } from 'wxt/utils/define-content-script';
 import { STORAGE_KEYS } from '../shared/constants';
 import { appendSession, requestWorker, saveSettings } from '../shared/messages';
+import { emptyHistory } from '../shared/metrics';
 import { loadHistory, loadSessions, loadSettings, onSettingsChanged } from '../shared/storage';
 import type { LiveSnapshot } from '../shared/storage';
 import type { ContentScriptContext } from 'wxt/utils/content-script-context';
@@ -28,8 +29,7 @@ export default defineContentScript({
 
 async function boot(ctx: ContentScriptContext): Promise<void> {
   let settings: Settings = await loadSettings();
-  let history: HistorySummary = await loadHistory();
-  const sessions = await loadSessions();
+  let history = emptyHistory();
   if (ctx.isInvalid) return;
 
   let currentEl: HTMLElement | null = null;
@@ -72,21 +72,24 @@ async function boot(ctx: ContentScriptContext): Promise<void> {
     },
   });
   overlay.mount();
-  overlay.setHistory(history);
-  overlay.setSessions(sessions);
 
   let composerVisible = false;
   const syncVisibility = (): void => {
     overlay.setVisible(settings.showHud && composerVisible && !!currentEl?.isConnected);
   };
 
+  let savedHistoryGeneration = 0;
   const handleSession = async (record: SessionRecord): Promise<void> => {
+    const generation = savedHistoryGeneration;
+    const { text: _text, ...receipt } = record;
     try {
       const saved = await appendSession(record);
-      overlay.showReceipt(record, saved);
+      if (generation === savedHistoryGeneration) overlay.showReceipt(receipt, saved);
     } catch {
       console.warn('[fastfingaz] could not save session');
-      overlay.showReceipt(record, { newBest: false, firstReading: false, history, unsaved: true });
+      if (generation === savedHistoryGeneration) {
+        overlay.showReceipt(receipt, { newBest: false, firstReading: false, history, unsaved: true });
+      }
     }
   };
 
@@ -126,10 +129,14 @@ async function boot(ctx: ContentScriptContext): Promise<void> {
 
   // A reload can show the last reading, but it cannot restore the keystroke clock.
   const [navigation] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+  const restoredPath = location.pathname;
+  let mayRestore = true;
   if (navigation?.type === 'reload') {
     void requestWorker<LiveSnapshot | null>({ type: 'load-snapshot' })
       .then((snapshot) => {
-        if (!ctx.isInvalid && !tracker?.hasRun) overlay.setPaused(snapshot);
+        if (!ctx.isInvalid && mayRestore && location.pathname === restoredPath && !tracker?.hasRun) {
+          overlay.setPaused(snapshot);
+        }
       })
       .catch(() => undefined);
   } else {
@@ -139,7 +146,13 @@ async function boot(ctx: ContentScriptContext): Promise<void> {
   let lastSnapshotAt = 0;
   let hadLiveSnapshot = false;
   const scanTimer = window.setInterval(ensureComposer, 1200);
-  ctx.addEventListener(window, 'wxt:locationchange', ensureComposer);
+  ctx.addEventListener(window, 'wxt:locationchange', ({ oldUrl, newUrl }) => {
+    if (oldUrl.pathname !== newUrl.pathname) {
+      mayRestore = false;
+      overlay.setPaused(null);
+    }
+    ensureComposer();
+  });
   const uiTimer = window.setInterval(() => {
     const live = tracker ? tracker.liveStats() : EMPTY_LIVE;
     overlay.update(live);
@@ -169,6 +182,16 @@ async function boot(ctx: ContentScriptContext): Promise<void> {
     syncVisibility();
   });
 
+  let historyRefresh = 0;
+  const refreshHistory = async (): Promise<void> => {
+    const refresh = ++historyRefresh;
+    const [nextHistory, nextSessions] = await Promise.all([loadHistory(), loadSessions()]);
+    if (ctx.isInvalid || refresh !== historyRefresh) return;
+    history = nextHistory;
+    overlay.setHistory(nextHistory);
+    overlay.setSessions(nextSessions);
+    overlay.refreshPosition();
+  };
   const onStorage = (
     changes: Record<string, chrome.storage.StorageChange>,
     area: string,
@@ -179,14 +202,21 @@ async function boot(ctx: ContentScriptContext): Promise<void> {
     ) {
       return;
     }
-    void Promise.all([loadHistory(), loadSessions()]).then(([nextHistory, nextSessions]) => {
-      history = nextHistory;
-      overlay.setHistory(nextHistory);
-      overlay.setSessions(nextSessions);
-      overlay.refreshPosition();
-    });
+    const next = changes[STORAGE_KEYS.history]?.newValue as HistorySummary | undefined;
+    if (next?.totals?.recorded === 0) {
+      historyRefresh++;
+      savedHistoryGeneration++;
+      mayRestore = false;
+      history = next;
+      overlay.setHistory(next);
+      overlay.setSessions([]);
+      overlay.clearSavedReadings();
+      return;
+    }
+    void refreshHistory();
   };
   chrome.storage.onChanged.addListener(onStorage);
+  void refreshHistory();
 
   const onMessage = (
     message: unknown,

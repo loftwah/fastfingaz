@@ -138,7 +138,7 @@ export function clearSavedSessions(): Promise<void> {
   return serialize(async () => {
     await chrome.storage.local.set({
       [STORAGE_KEYS.sessions]: [],
-      [STORAGE_KEYS.history]: emptyHistory(),
+      [STORAGE_KEYS.history]: { ...emptyHistory(), updatedAt: Date.now() },
     });
     try {
       const snapshots = await chrome.storage.session.get(null);
@@ -169,12 +169,14 @@ export function writeLiveSnapshot(
   });
 }
 
-export async function readLiveSnapshot(tabId: number, page: string): Promise<LiveSnapshot | null> {
-  const key = snapshotKey(tabId);
-  const stored = await chrome.storage.session.get(key);
-  const entry = stored[key] as { page: string; snapshot: LiveSnapshot } | undefined;
-  if (entry?.page !== page || !Number.isFinite(entry.snapshot?.endedAt)) return null;
-  return Date.now() - entry.snapshot.endedAt <= 30 * 60_000 ? entry.snapshot : null;
+export function readLiveSnapshot(tabId: number, page: string): Promise<LiveSnapshot | null> {
+  return serialize(async () => {
+    const key = snapshotKey(tabId);
+    const stored = await chrome.storage.session.get(key);
+    const entry = stored[key] as { page: string; snapshot: LiveSnapshot } | undefined;
+    if (entry?.page !== page || !Number.isFinite(entry.snapshot?.endedAt)) return null;
+    return Date.now() - entry.snapshot.endedAt <= 30 * 60_000 ? entry.snapshot : null;
+  });
 }
 
 export async function exportAll(): Promise<string> {

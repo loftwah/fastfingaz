@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Fastfingaz
 
-> Last Updated: 2026-11-18
+> Last Updated: 2026-12-01
 
 ## Store Listing
 
@@ -157,6 +157,7 @@ https://github.com/loftwah/fastfingaz
 
 | Version | Date | Changes | Status |
 | --- | --- | --- | --- |
+| 0.4.4 | 2026-12-01 | Restores the held WPM after a reload, even when ChatGPT brings back the draft. Clearing sessions dismisses restored readings and open receipts. | Prepared for submission |
 | 0.4.3 | 2026-11-12 | Storage quota fallback, accurate long-session cadence charts, tighter composer detection and keyboard-friendly share controls | [Published](https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb) |
 | 0.4.2 | 2026-11-12 | Live popup scoped to the active tab, serialized local writes, corrected manual pause accounting and send-intent handling, no new permissions | Draft — not submitted |
 | 0.4.1 | 2026-11-12 | Baseline rail is opt-in and off by default, so the HUD is a single display; settings toggle restores it; no new permissions, 47 tests | Draft — not submitted |
@@ -179,7 +180,7 @@ For a new submission, `npm run zip` builds and packages the extension in one ste
 
 ### Known Issues / Limitations
 
-- IME input (Chinese, Japanese, etc.) is flagged as approximate and lowers the signal score. An IME run is excluded from best below 85% signal.
+- IME readings (such as Chinese or Japanese composition) can count toward averages at 50% signal or higher. New IME readings do not currently qualify for personal bests.
 - Editing an existing draft is measured from the next keystroke; the earlier text is not counted in the WPM. Resumed drafts are kept in a draft bucket and excluded from best and averages.
 - Composer detection uses ChatGPT editor identifiers or a matching send control in the same form. A new ChatGPT layout may need a selector update before Fastfingaz measures there.
 - Share cards are generated locally at 1200×630, 1080×1080 and 1080×1920; no image service is used.

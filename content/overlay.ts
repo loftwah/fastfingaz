@@ -498,6 +498,11 @@ export class Overlay {
     if (this.panel === 'dashboard') this.renderDashboard(this.lastLive);
   }
 
+  clearSavedReadings(): void {
+    this.setPaused(null);
+    if (this.panel !== 'dashboard') this.clearReceipt();
+  }
+
   setPosition(pos: { x: number; y: number } | null): void {
     this.customPos = pos;
     this.applyPosition();
@@ -659,10 +664,10 @@ export class Overlay {
   private renderDashboard(live: LiveStats): void {
     const state = live.active
       ? live.status
-      : live.draft
-        ? 'draft'
-        : this.paused
-          ? 'paused'
+      : this.paused
+        ? 'paused'
+        : live.draft
+          ? 'draft'
           : 'idle';
     this.hud.dataset.state = state;
 
@@ -731,13 +736,8 @@ export class Overlay {
         series = live.series;
         thinking = live.status === 'thinking';
       }
-    } else if (live.draft) {
-      mode = 'DRAFT';
-      status = 'TYPE TO MEASURE';
-      pair = 'EARLIER TEXT NOT COUNTED';
-      wordsValue = formatWords(live.words);
     } else if (this.paused) {
-      primary = read(this.paused.flowWpm);
+      primary = read(this.paused.wpm ?? this.paused.flowWpm);
       mode = 'PAUSED';
       status = 'NOT RECORDED';
       pair = 'TAB RELOADED / START AGAIN';
@@ -748,6 +748,11 @@ export class Overlay {
       wordsValue = formatWords(this.paused.words);
       steadyValue = percent(this.paused.consistency);
       series = this.paused.series;
+    } else if (live.draft) {
+      mode = 'DRAFT';
+      status = 'TYPE TO MEASURE';
+      pair = 'EARLIER TEXT NOT COUNTED';
+      wordsValue = formatWords(live.words);
     } else if (last) {
       primary = read(idle.last);
       mode = 'LAST THINK';
