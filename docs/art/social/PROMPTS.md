@@ -45,6 +45,9 @@ The values shown on the cards are sample data (62 think / 78 flow / 96 peak / 74
 They are labelled `SAMPLE READING / NOT A BENCHMARK` on the artboards. They are not user data and not
 a performance claim.
 
+Keep release numbers off the social art. When the shared Open Graph image changes, refresh the
+image URL query in the site metadata with the first 12 characters of the new PNG’s SHA-256 digest.
+
 ## How to re-render
 
 ```bash

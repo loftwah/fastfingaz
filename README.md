@@ -96,6 +96,9 @@ Unzip the [latest GitHub release](https://github.com/loftwah/fastfingaz/releases
 `chrome://extensions`, enable Developer mode, then choose **Load unpacked** and select the extracted
 folder containing `manifest.json`.
 
+If you’re switching from an unpacked build to the Store version, export any history you want to
+keep and disable the unpacked copy. The two installs keep separate histories.
+
 ### Build from source
 
 ```bash
@@ -150,7 +153,7 @@ Sample data only. These are sample readings, not user data or a benchmark. More 
   final text plus keystroke timings and writes a record. Prompt text is saved only when the setting is on.
 - `shared/metrics.ts` owns the measurement and eligibility rules. A session needs a sent prompt, 3s
   wall time, the minimum characters, 50% signal and less than 50% paste. Resumed drafts go to a
-  draft bucket; IME bests need 85% signal.
+  draft bucket.
 - Durable history in `chrome.storage.local`: best think/flow/peak, last eligible run, a weighted
   20-session rolling average, retained-history average and totals. A lower run never overwrites a best.
 - The popup reads live metrics from the active ChatGPT tab. A text-free snapshot in
@@ -260,8 +263,8 @@ See [testing and release](AGENTS.md#testing-and-release) for the two-minute budg
 
 - ChatGPT ships UI changes often. Selectors have layered fallbacks, but a redesign can still break
   attachment until the selector list is updated.
-- IME input (Chinese, Japanese, etc.) is flagged; it counts toward averages above 50% signal and is
-  excluded from best below 85%.
+- IME readings (such as Chinese or Japanese composition) can count toward averages at 50% signal or
+  higher. New IME readings do not currently qualify for personal bests.
 - An existing draft is measured from the next keystroke. The draft text itself is not retroactively
   counted; the HUD shows `DRAFT` until you start typing. Resumed drafts are excluded from best and
   averages.

@@ -166,7 +166,7 @@ A run must clear every gate before it is recorded:
 | Signal | At least 50%. |
 | Paste | Less than 50% of the final text. |
 | Resumed draft | Recorded in the draft bucket; excluded from best and averages. |
-| IME | Counts toward averages above 50% signal; excluded from best below 85%. |
+| IME | Counts toward averages at 50% signal or higher. The IME penalty caps newly measured signal at 75%, below the 85% required for an IME best. |
 
 The durable summary lives in `chrome.storage.local`:
 

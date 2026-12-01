@@ -95,14 +95,13 @@
 - [ ] Optional comparison card: this session vs your baseline
 - [ ] Theme lock for cards (paper, ink, transparent)
 - [ ] Better empty states and first-run onboarding
-- [ ] A real Chrome Web Store submission with five captures
+- [x] First Chrome Web Store release with sample captures
 
 ## v0.6 — beyond one host
 
 - [ ] Host adapters: Claude, Gemini, Perplexity
 - [ ] Generic contenteditable mode with a manual "track this box" picker
 - [ ] Firefox port (WebExtensions with a different manifest)
-- [ ] Store listing, privacy policy, screenshots, review notes
 
 ## Deliberately not planned
 
