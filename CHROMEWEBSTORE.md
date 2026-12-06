@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Fastfingaz
 
-> Last Updated: 2026-12-01
+> Last Updated: 2026-12-07
 
 ## Store Listing
 
@@ -22,7 +22,7 @@ A pause is not a failed run. The live reading is the last eight seconds of actua
 
 Key features:
 • A tall, bottom-anchored instrument that lives in the empty gutter beside the ChatGPT conversation, with a 38-bar cadence meter and a 72–120 px live WPM reading
-• A draggable WPM orb for the collapsed state: click to expand, drag to move, resize from 44–104 px with the corner grip; position and size persist
+• A draggable WPM orb for the collapsed state: click to expand, drag to move, drag the corner grip horizontally or vertically to resize from 44–104 px. Position and size persist
 • HUD sizes — Mini (WPM orb), Small, Medium and Large, plus Auto — selected and remembered from the popup
 • A black instrument popup and settings page, with a HUD toggle and an OFF badge so the HUD can always be brought back
 • A LIVE RUN panel in the popup with WPM, time, words, flow, peak and status for the active ChatGPT tab
