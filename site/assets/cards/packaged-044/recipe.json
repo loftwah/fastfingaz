@@ -1,0 +1,52 @@
+{
+  "browser": "159.0.8154.6",
+  "extensionVersion": "0.4.4",
+  "session": {
+    "chars": 68,
+    "wallMs": 8828.999999985099,
+    "pauseMs": 1281.1000000089407,
+    "wpm": {
+      "flow": 101.40046972280172,
+      "peak": 143.6647821749252,
+      "think": 92.42269792744106
+    }
+  },
+  "files": [
+    {
+      "format": "landscape",
+      "w": 1200,
+      "h": 630,
+      "bytes": 70944,
+      "sha256": "98ecf3c344a37fa1f6744df292477ebc941332223c6d9384ba9b1a0334bee743"
+    },
+    {
+      "format": "square",
+      "w": 1080,
+      "h": 1080,
+      "bytes": 79074,
+      "sha256": "afdd2b3043aecfbd5ff5d9ecec0f4c241ebe55934a7afcc1f844140e7c4c0165"
+    },
+    {
+      "format": "story",
+      "w": 1080,
+      "h": 1920,
+      "bytes": 126752,
+      "sha256": "8a01db79c2ab878ea6b1391680464ce0e4ba96dc39f67993f25933cc91cd916d"
+    }
+  ],
+  "authority": "Fictional input typed with browser automation in an isolated fixture. No user session or private text.",
+  "extensionSource": "https://github.com/loftwah/fastfingaz/tree/ad3c6b91b7b816c5f28c18dcb9b714d76211acc1",
+  "renderer": "https://github.com/loftwah/fastfingaz/blob/ad3c6b91b7b816c5f28c18dcb9b714d76211acc1/shared/share-card.ts",
+  "packageSha256": "3a75230779a50f0875d70e086777aa4452f3194548c9bef8f538076062572488",
+  "providerCost": 0,
+  "replay": [
+    "Load the downloaded Fastfingaz v0.4.4 Chrome ZIP as an unpacked extension in a new Chromium profile.",
+    "Serve an isolated fixture at the extension’s supported ChatGPT origin with a visible textarea #prompt-textarea and Send button. On Send the fixture empties the textarea and dispatches input.",
+    "Type the first sentence at 85 ms per key, pause the instrument for 1.25 seconds, resume it, wait another 2.65 seconds, then type the second sentence at the same cadence. Send the fixture prompt and open Share card.",
+    "Download all three formats. Timing, receipt serial and output hashes vary between runs. The hashes below identify the checked-in downloads."
+  ],
+  "scriptedText": [
+    "Put the red trays on the bench. ",
+    "Leave the green trays near the door."
+  ]
+}
