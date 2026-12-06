@@ -190,28 +190,30 @@ export class Overlay {
           <span class="brand">FASTFINGAZ</span>
           <span class="serial">FF-02</span>
           <span class="spacer"></span>
-          <button class="icon pause-icon" data-act="pause" aria-label="Pause measurement (Alt+Shift+P)" title="Pause measurement (Alt+Shift+P)">
-            <svg class="pause-glyph" viewBox="0 0 12 12" width="12" height="12" fill="none"
-                 stroke="currentColor" stroke-width="1.6" stroke-linecap="square"
-                 aria-hidden="true"><path d="M3.5 2v8M8.5 2v8"/></svg>
-            <svg class="play-glyph" viewBox="0 0 12 12" width="12" height="12" fill="currentColor"
-                 aria-hidden="true"><path d="M3.5 2.2l6 3.8-6 3.8z"/></svg>
-          </button>
-          <button class="icon" data-act="dock" aria-label="Dock Fastfingaz to the bottom" title="Dock to the bottom">
-            <svg viewBox="0 0 12 12" width="12" height="12" fill="none"
-                 stroke="currentColor" stroke-width="1.2" stroke-linecap="square"
-                 aria-hidden="true"><path d="M6 1.5v6M3.5 5.5L6 8l2.5-2.5M1.5 10.5h9"/></svg>
-          </button>
-          <button class="icon" data-act="collapse" aria-label="Collapse Fastfingaz" title="Collapse">
-            <svg viewBox="0 0 12 12" width="12" height="12" fill="none"
-                 stroke="currentColor" stroke-width="1.2" stroke-linecap="square"
-                 aria-hidden="true"><path d="M2 6h8"/></svg>
-          </button>
-          <button class="icon" data-act="hide" aria-label="Hide Fastfingaz" title="Hide (Alt+Shift+T)">
-            <svg viewBox="0 0 12 12" width="12" height="12" fill="none"
-                 stroke="currentColor" stroke-width="1.2" stroke-linecap="square"
-                 aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
-          </button>
+          <div class="bar-actions" role="group" aria-label="Instrument controls">
+            <button class="icon pause-icon" data-act="pause" aria-label="Pause measurement (Alt+Shift+P)" title="Pause measurement (Alt+Shift+P)">
+              <svg class="pause-glyph" viewBox="0 0 12 12" width="12" height="12" fill="none"
+                   stroke="currentColor" stroke-width="1.6" stroke-linecap="square"
+                   aria-hidden="true"><path d="M3.5 2v8M8.5 2v8"/></svg>
+              <svg class="play-glyph" viewBox="0 0 12 12" width="12" height="12" fill="currentColor"
+                   aria-hidden="true"><path d="M3.5 2.2l6 3.8-6 3.8z"/></svg>
+            </button>
+            <button class="icon" data-act="dock" aria-label="Dock Fastfingaz to the bottom" title="Dock to the bottom">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none"
+                   stroke="currentColor" stroke-width="1.2" stroke-linecap="square"
+                   aria-hidden="true"><path d="M6 1.5v6M3.5 5.5L6 8l2.5-2.5M1.5 10.5h9"/></svg>
+            </button>
+            <button class="icon" data-act="collapse" aria-label="Collapse Fastfingaz" title="Collapse">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none"
+                   stroke="currentColor" stroke-width="1.2" stroke-linecap="square"
+                   aria-hidden="true"><path d="M2 6h8"/></svg>
+            </button>
+            <button class="icon" data-act="hide" aria-label="Hide Fastfingaz" title="Hide (Alt+Shift+T)">
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none"
+                   stroke="currentColor" stroke-width="1.2" stroke-linecap="square"
+                   aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg>
+            </button>
+          </div>
         </div>
 
         <div class="frame">
