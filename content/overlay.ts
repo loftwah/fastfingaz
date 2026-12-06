@@ -1236,7 +1236,9 @@ export class Overlay {
   private handleResizePointerMove = (event: PointerEvent): void => {
     const resize = this.orbResize;
     if (!resize) return;
-    const delta = Math.max(event.clientX - resize.startX, event.clientY - resize.startY);
+    const dx = event.clientX - resize.startX;
+    const dy = event.clientY - resize.startY;
+    const delta = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
     this.setOrbSize(resize.startSize + delta);
   };
 
