@@ -158,6 +158,7 @@ A warm paper/ink neutral field with a single synthetic orange. The orange is a s
 
 - **Ink** (`ink`, #0b0b0a): device ground, primary text on paper.
 - **Paper** (`paper`, #f2efe6): receipts, share cards and printed documents.
+- **Public website:** white page backgrounds and neutral grey insets. Receipt artwork uses its own paper.
 - **Paper Deep** (`paper-deep`, #e8e3d7): paper hover and inset fields.
 - **White** (`white`, #f7f5ef): primary text on ink.
 - **Muted Dark** (`muted-dark`, #9a9488): secondary text on ink (6.5:1).
