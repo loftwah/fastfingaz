@@ -1,18 +1,18 @@
 :root {
   --bg: #111110;
-  --text: #f7f5ef;
+  --text: #ffffff;
   --muted: #9a9488;
   --faint: #6d675c;
   --line: #2a2824;
   --line-strong: #3a3731;
   --orange: #ff4d00;
   --orange-bright: #ff4d00;
-  --solid-bg: #f2efe6;
+  --solid-bg: #ffffff;
   --solid-text: #0b0b0a;
   --hover-bg: #24221e;
-  --hover-text: #f7f5ef;
+  --hover-text: #ffffff;
   --device-bg: #050505;
-  --device-text: #f7f5ef;
+  --device-text: #ffffff;
   --device-muted: #9a9488;
   --device-line: #2a2824;
   --device-orange: #ff4d00;
