@@ -157,8 +157,10 @@ https://github.com/loftwah/fastfingaz
 
 | Version | Date | Changes | Status |
 | --- | --- | --- | --- |
+| 0.4.7 | 2026-12-07 | Uses neutral white in the popup and Options. The printed receipt keeps its paper tone. | GitHub ZIP |
+| 0.4.6 | 2026-12-06 | Resizes the orb with straight horizontal and vertical drags and preserves keyboard resizing. | GitHub ZIP |
 | 0.4.5 | 2026-12-06 | Groups measurement, dock, collapse and hide in one keyboard-accessible strip. Each action has a 24 px target, including in the narrow HUD. | Built from source before store submission |
-| 0.4.4 | 2026-12-01 | Restores the held WPM after a reload, even when ChatGPT brings back the draft. Clearing sessions dismisses restored readings and open receipts. | Submitted, pending review, automatic publication enabled |
+| 0.4.4 | 2026-12-01 | Restores the held WPM after a reload, even when ChatGPT brings back the draft. Clearing sessions dismisses restored readings and open receipts. | [Published](https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb) |
 | 0.4.3 | 2026-11-12 | Storage quota fallback, accurate long-session cadence charts, tighter composer detection and keyboard-friendly share controls | [Published](https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb) |
 | 0.4.2 | 2026-11-12 | Live popup scoped to the active tab, serialized local writes, corrected manual pause accounting and send-intent handling, no new permissions | Draft — not submitted |
 | 0.4.1 | 2026-11-12 | Baseline rail is opt-in and off by default, so the HUD is a single display; settings toggle restores it; no new permissions, 47 tests | Draft — not submitted |

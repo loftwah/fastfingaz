@@ -168,10 +168,9 @@ A warm paper/ink neutral field with a single synthetic orange. The orange is a s
 
 ### Named Rules
 
-**The Paper/Device Rule.** Instruments are ink panels with paper text; paper is for things you print
-or share. The live HUD, baseline rail, popup and options page are instruments, so they are anodised
-black. The receipt and share cards are documents, so they are paper. Do not invert the instrument
-shell to paper for fashion, and do not place a paper card inside a paper card without a hairline.
+**The Paper/Device Rule.** The HUD, baseline rail, popup and options use an anodised black shell.
+The popup and options use neutral white for text, solid controls and callouts. The receipt, its
+preview and share cards use the original paper tone.
 
 **The One Signal Rule.** Signal orange is reserved for live data, the meter, focus and primary
 interaction. It never becomes a background wash, a gradient, or a second decorative accent.
