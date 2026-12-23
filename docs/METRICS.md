@@ -22,6 +22,23 @@ thinkWpm = (finalCharacters / 5) / (wallMs / 60000)
 
 This is the number that does not exist anywhere else. It is slower than your hands, by design.
 
+### What the toolbar number means
+
+The toolbar shows **today’s Think WPM**, rounded to the nearest whole number.
+It answers the same question as the first number under Today in the popup.
+Flow belongs beside it in the popup, where there’s room to compare the two.
+
+Suppose you write 600 characters in one minute and 450 in three minutes.
+The first message puts 120 on the badge. The next one brings it to **53**.
+Together those messages took four minutes for 1,050 characters, or 210
+five-character words. A simple average of 120 and 30 would put 75 on the
+badge, giving the short message too much weight.
+
+The badge uses the local date when each eligible session started. Resumed
+drafts stay out. Chrome refreshes the number on extension startup, installation
+and changes to sessions or settings. With no eligible reading for today the
+badge stays blank. Hiding the HUD puts **OFF** in its place.
+
 ### Flow WPM — hands-only cadence
 
 ```text
