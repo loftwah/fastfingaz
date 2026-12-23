@@ -27,6 +27,7 @@
     "demo": "vite --config demo/vite.config.ts",
     "site:build": "node scripts/build-site.mjs",
     "site:serve": "node scripts/serve-site.mjs",
+    "site:verify": "node scripts/verify-site.mjs",
     "site:deploy": "npm run site:build && npx --yes wrangler@4.162.0 pages deploy site/dist --project-name thinktype --branch main",
     "icons": "node scripts/icons.mjs",
     "typecheck": "tsc --noEmit",

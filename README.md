@@ -172,6 +172,12 @@ npm run site:build && PORT=4319 npm run site:serve
 
 To publish from `main`, run `(set -a; . ./.env; set +a; npm run site:deploy)`.
 
+After a Pages deployment, run `npm run site:verify` with an authenticated Cloudflare CLI
+(`cf`). This read-only check compares the active production commit with HEAD, checks the old
+redirect and compares the homepage, metrics page and landscape receipt on both the immutable
+deployment and the public site with their Git bytes. For an earlier deployment use
+`npm run site:verify -- <commit-sha>`. A site check says nothing about Chrome Web Store approval.
+
 The site is deployed on **Cloudflare Pages** as the existing `thinktype` project and served at
 **https://fastfingaz.loftwah.com**. The DNS record is a CNAME from `fastfingaz.loftwah.com` to
 `thinktype-7sb.pages.dev`. `thinktype.loftwah.com` is proxied and 301s to the new host via a
@@ -251,6 +257,7 @@ wxt.config.ts            manifest and permissions
 | `npm run site:build` | Build `site/dist` with fonts, art and icons |
 | `npm run site:serve` | Serve `site/dist` (override with `PORT=4319`) |
 | `npm run site:deploy` | Build and deploy to Cloudflare Pages |
+| `npm run site:verify` | Check the active Pages revision and public files |
 | `npm run icons` | Regenerate `public/icon` from `assets/icon.svg` |
 | `npm run check` | Typecheck and run critical regressions |
 
