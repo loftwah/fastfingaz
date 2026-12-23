@@ -90,6 +90,9 @@ Open [chatgpt.com](https://chatgpt.com), start a new chat, and type a real promp
 the bottom gutter. Send the message to get a receipt. **Share card** opens the format sheet. Toggle
 the HUD any time with <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>T</kbd>.
 
+The [toolbar badge](docs/METRICS.md#what-the-toolbar-number-means) shows today’s Think WPM.
+Open the popup to compare it with Flow. **OFF** means the HUD is hidden.
+
 ### Install an unpacked build
 
 Unzip the [latest GitHub release](https://github.com/loftwah/fastfingaz/releases/latest), open
