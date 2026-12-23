@@ -1,7 +1,7 @@
 import { ensureCardFonts, CARD_FORMATS, renderCard, type CardFormat } from '../shared/share-card';
 import type { CardContext } from '../shared/share-card';
 import type { SessionRecord } from '../shared/types';
-import { buildHistory } from '../shared/metrics';
+import { buildHistory, wpmFrom } from '../shared/metrics';
 
 const SERIES = [
   52, 58, 64, 71, 76, 82, 88, 91, 86, 79, 72, 68, 74, 81, 87, 92, 95, 90, 84, 78, 70, 64, 58, 66,
@@ -10,59 +10,76 @@ const SERIES = [
 
 const STARTED = new Date(2026, 10, 10, 10, 32, 0).getTime();
 
-const SESSION: SessionRecord = {
-  id: 'card-sample-4a2f',
-  v: 1,
-  startedAt: STARTED,
-  endedAt: STARTED + 252_000,
-  host: 'chatgpt.com',
-  wallMs: 252_000,
-  activeMs: 198_000,
-  chars: 1300,
-  words: 212,
-  wpm: { think: 61.9, flow: 78, peak: 96 },
-  consistency: 84,
-  correctionRate: 4.5,
-  pauses: { count: 3, medianMs: 4800, longestMs: 12_400 },
-  insertedChars: 1287,
-  deletedChars: 60,
-  pastedChars: 0,
-  pasteRatio: 0,
-  confidence: 0.94,
-  resumed: false,
-  ime: false,
-  manualPauseMs: 0,
-  series: SERIES,
-};
+function sample(run: Omit<SessionRecord, 'wpm' | 'endedAt'>, peak: number): SessionRecord {
+  return {
+    ...run,
+    endedAt: run.startedAt + run.wallMs,
+    wpm: {
+      think: wpmFrom(run.chars, run.wallMs),
+      flow: wpmFrom(run.insertedChars, run.activeMs),
+      peak,
+    },
+  };
+}
+
+const SESSION = sample(
+  {
+    id: 'card-sample-4a2f',
+    v: 1,
+    startedAt: STARTED,
+    host: 'chatgpt.com',
+    wallMs: 252_000,
+    activeMs: 198_000,
+    chars: 1300,
+    words: 212,
+    consistency: 84,
+    correctionRate: 4.5,
+    pauses: { count: 3, medianMs: 4800, longestMs: 12_400 },
+    insertedChars: 1287,
+    deletedChars: 60,
+    pastedChars: 0,
+    pasteRatio: 0,
+    confidence: 0.94,
+    resumed: false,
+    ime: false,
+    manualPauseMs: 0,
+    series: SERIES,
+  },
+  96,
+);
 
 const HISTORY = buildHistory([
   SESSION,
-  {
-    ...SESSION,
-    id: 'card-sample-best',
-    startedAt: STARTED - 86_400_000,
-    endedAt: STARTED - 86_400_000 + 198_000,
-    wpm: { think: 74, flow: 88, peak: 112 },
-    chars: 1400,
-    words: 228,
-    wallMs: 198_000,
-    activeMs: 160_000,
-    confidence: 0.97,
-    consistency: 88,
-  },
-  {
-    ...SESSION,
-    id: 'card-sample-2',
-    startedAt: STARTED - 172_800_000,
-    endedAt: STARTED - 172_800_000 + 230_000,
-    wpm: { think: 58, flow: 74, peak: 90 },
-    chars: 1180,
-    words: 194,
-    wallMs: 230_000,
-    activeMs: 180_000,
-    confidence: 0.91,
-    consistency: 81,
-  },
+  sample(
+    {
+      ...SESSION,
+      id: 'card-sample-best',
+      startedAt: STARTED - 86_400_000,
+      insertedChars: 1420,
+      chars: 1400,
+      words: 228,
+      wallMs: 198_000,
+      activeMs: 160_000,
+      confidence: 0.97,
+      consistency: 88,
+    },
+    112,
+  ),
+  sample(
+    {
+      ...SESSION,
+      id: 'card-sample-2',
+      startedAt: STARTED - 172_800_000,
+      insertedChars: 1200,
+      chars: 1180,
+      words: 194,
+      wallMs: 230_000,
+      activeMs: 180_000,
+      confidence: 0.91,
+      consistency: 81,
+    },
+    90,
+  ),
 ]);
 
 const CONTEXT: CardContext = {
@@ -77,9 +94,7 @@ async function boot(): Promise<void> {
   const params = new URLSearchParams(location.search);
   const formatParam = params.get('format');
   const requested = Object.values(CARD_FORMATS).find(({ id }) => id === formatParam);
-  const formats: CardFormat[] = requested
-    ? [requested.id]
-    : ['landscape', 'square', 'story'];
+  const formats: CardFormat[] = requested ? [requested.id] : ['landscape', 'square', 'story'];
   if (requested) {
     document.body.classList.add('single');
     document.body.style.width = `${requested.width}px`;
@@ -89,18 +104,20 @@ async function boot(): Promise<void> {
   const stress = params.get('stress') === '1';
   const empty = params.get('empty') === '1';
   const session = stress
-    ? {
-        ...SESSION,
-        id: 'stress-session',
-        chars: 12_345,
-        words: 4321,
-        wallMs: 754_000,
-        activeMs: 610_000,
-        insertedChars: 12_400,
-        wpm: { think: 123, flow: 145, peak: 188 },
-        confidence: 1,
-        consistency: 100,
-      }
+    ? sample(
+        {
+          ...SESSION,
+          id: 'stress-session',
+          chars: 12_345,
+          words: 4321,
+          wallMs: 754_000,
+          activeMs: 610_000,
+          insertedChars: 12_400,
+          confidence: 1,
+          consistency: 100,
+        },
+        288,
+      )
     : SESSION;
   const context = empty
     ? {}
