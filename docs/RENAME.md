@@ -111,34 +111,22 @@ GitHub redirects the old repository URL. Verify old release asset URLs still res
 
 ### 6. Chrome Web Store
 
-The store listing is not submitted yet, so this is copy and art only:
-
-- `CHROMEWEBSTORE.md`: name, description, feature list, version history.
-- 128px icon, 1280×800 screenshots, 440×280 promo tile.
-- Permissions table unchanged: `storage`, `clipboardWrite`, ChatGPT hosts only.
-- Re-read `CHROMEWEBSTORE.md` against the `chrome-extensions` skill before submission.
+The [store listing](https://chromewebstore.google.com/detail/gajfdknfhdopbfnmcakkopeghfechkgb)
+and GitHub release have independent versions. Check the listing before describing a package as
+available from the store. See `CHROMEWEBSTORE.md` for the current submission material.
 
 ### 7. Release
 
-```bash
-npm run check
-npm run unpacked
-npm run zip
-gh release create v0.4.0 .output/fastfingaz-0.4.0-chrome.zip \
-  --title "Fastfingaz v0.4.0 — the rename" \
-  --notes-file docs/RELEASE_NOTES_0.4.0.md
-npm run site:build
-set -a; . ./.env; set +a
-npx --yes wrangler@latest pages deploy site/dist --project-name fastfingaz --branch main
-git add -A
-git commit -m "feat: rename to Fastfingaz"
-git push origin main
-git tag -f v0.4.0 "$(git rev-parse HEAD)"
-git push origin v0.4.0 --force
-```
+The rename shipped in v0.4.0. Keep that release and its tag intact. For the current site, follow
+[the Pages instructions](../README.md#marketing-site) from the reviewed main commit.
+`npm run site:deploy` already includes the build. The live project is `thinktype`, branch `main`.
 
-If the Pages project keeps the name `thinktype`, deploy there and attach the new custom domain;
-do not create a second project unless the old one cannot host the domain.
+Keep the pinned Wrangler uploader. In the [Pages audit](https://github.com/loftwah/fastfingaz/issues/19),
+Cloudflare CLI 1.1.0 and 1.3.0 rejected both the project and branch options. A bare dry run
+only parsed arguments. Before switching uploaders, verify direct asset upload to the existing
+project and branch with the same domains. Use `npm run site:verify` for readback.
+If a release needs rollback, select the previous successful production deployment in the
+`thinktype` Pages dashboard, then verify its commit with `npm run site:verify -- <commit-sha>`.
 
 ### 8. Verification
 
