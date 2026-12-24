@@ -90,6 +90,18 @@
         ]
       }
     </script>
+    <style>
+      #try { scroll-margin-top: 6rem; }
+      .clock-panel { margin-bottom: 16px; padding: clamp(14px, 3vw, 24px); border: 1px solid var(--ink); }
+      .clock-readings { display:grid; grid-template-columns:1fr 1fr; margin-bottom:20px; background:var(--ink); color:white; font: 14px var(--mono); text-align:center; }
+      .clock-readings div { padding: 16px 0; }
+      .clock-readings div + div { border-left:1px solid #555; }
+      .clock-readings strong { display:block; font: clamp(44px,7vw,72px)/1.2 var(--pixel); color:var(--orange); }
+      .clock-panel label { display:flex; justify-content:space-between; gap:8px; font-weight:650; }
+      .clock-panel label span { white-space:nowrap; font-family:var(--mono); }
+      .clock-panel input { width:100%; accent-color:var(--orange-ink); margin:0 0 12px; height:44px; }
+      .clock-panel button { min-height:44px; white-space:normal; line-height:1.25; cursor:pointer; }
+    </style>
   </head>
   <body>
     <a class="skip" href="#main">SKIP TO CONTENT</a>
@@ -139,6 +151,7 @@
 
         <div class="doc-body">
           <nav class="doc-toc" aria-label="On this page">
+            <a href="#try">Try the clocks</a>
             <a href="#clocks">Two clocks</a>
             <a href="#active">Active time</a>
             <a href="#peak">Peak and consistency</a>
@@ -157,6 +170,52 @@
               score.
             </p>
 
+            <section id="try" aria-labelledby="try-title" hidden>
+              <h2 id="try-title">What does a pause cost?</h2>
+              <p>Imagine typing for a minute and sending 250 characters. Add one pause or replace some words before you send. The final length stays the same.</p>
+              <div class="clock-panel">
+                <div class="clock-readings" aria-live="polite" aria-atomic="true">
+                  <div>Think WPM<strong id="think">33</strong><span id="elapsed">90 s total</span></div>
+                  <div>Flow WPM<strong id="flow">58</strong><span id="active-time">62 s active</span></div>
+                </div>
+                <label for="pause">Pause <span id="pause-label"></span></label>
+                <input id="pause" type="range" min="0" max="60" value="30">
+                <label for="extra">Characters typed then deleted <span id="extra-label"></span></label>
+                <input id="extra" type="range" min="0" max="150" step="5" value="50">
+                <button class="button ghost" type="button" id="clear-clocks">Start without edits or pauses</button>
+              </div>
+              <p id="difference"></p>
+            </section>
+            <script>
+              (() => {
+                const byId = id => document.getElementById(id);
+                const pause = byId('pause');
+                const extra = byId('extra');
+                function updateClocks() {
+                  const seconds = pause.valueAsNumber;
+                  const counted = Math.min(seconds, 2);
+                  const typed = 250 + extra.valueAsNumber;
+                  byId('pause-label').textContent = seconds + ' s';
+                  pause.setAttribute('aria-valuetext', seconds + ' seconds');
+                  byId('extra-label').textContent = extra.value;
+                  byId('think').textContent = Math.round(50 * 60 / (60 + seconds));
+                  byId('flow').textContent = Math.round(typed * 12 / (60 + counted));
+                  byId('elapsed').textContent = (60 + seconds) + ' s total';
+                  byId('active-time').textContent = (60 + counted) + ' s active';
+                  byId('difference').textContent =
+                    'Think counts the 250 characters you send and the full ' + (60 + seconds) +
+                    ' seconds. Flow counts all ' + typed +
+                    ' characters you type and up to two seconds of the pause at the default setting.';
+                }
+                for (const slider of [pause, extra]) slider.addEventListener('input', updateClocks);
+                byId('clear-clocks').addEventListener('click', () => {
+                  pause.value = extra.value = '0';
+                  updateClocks();
+                });
+                updateClocks();
+                byId('try').hidden = false;
+              })();
+            </script>
             <h2 id="clocks">Two clocks</h2>
             <p>Every sent prompt produces one session with two WPM numbers.</p>
 
