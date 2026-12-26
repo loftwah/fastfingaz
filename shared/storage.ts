@@ -1,5 +1,5 @@
-import { DEFAULT_SETTINGS, MAX_SESSIONS, STORAGE_KEYS } from './constants';
-import { buildHistory, emptyHistory, isNewBest } from './metrics';
+import { DEFAULT_SETTINGS, MAX_SESSIONS, STORAGE_KEYS } from './constants.ts';
+import { buildHistory, emptyHistory, isNewBest } from './metrics.ts';
 import type { HistorySummary, LiveStatus, SessionRecord, Settings } from './types';
 
 function hasStorage(): boolean {

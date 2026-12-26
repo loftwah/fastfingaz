@@ -1,6 +1,6 @@
 # Chrome Web Store Listing — Fastfingaz
 
-> Last Updated: 2026-12-07
+> Last Updated: 2026-12-26
 
 ## Store Listing
 
@@ -177,6 +177,9 @@ https://github.com/loftwah/fastfingaz
 | 0.1.0 | 2026-11-10 | Initial local-first typing measurement extension, HUD, receipts, history, settings | Draft |
 
 ## Review Notes
+
+Run `npm test` with Node.js 22.6 or later to check timing, prompt privacy and saved history.
+The tests use synthetic prompts and run without Chrome or an extension build.
 
 For a new submission, `npm run zip` builds and packages the extension in one step. See the
 [testing and release budget](AGENTS.md#testing-and-release).

@@ -1,4 +1,4 @@
-import { computeActiveMs } from '../shared/metrics';
+import { computeActiveMs } from '../shared/metrics.ts';
 import type { RawSession } from '../shared/types';
 
 export type InsertSource = 'type' | 'paste' | 'replacement';

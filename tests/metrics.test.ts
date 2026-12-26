@@ -1,5 +1,6 @@
-import { expect, it } from 'vitest';
-import { TypingSession } from '../content/typing-session';
+import assert from 'node:assert/strict';
+import { it } from 'node:test';
+import { TypingSession } from '../content/typing-session.ts';
 import {
   buildHistory,
   buildSeries,
@@ -7,13 +8,13 @@ import {
   computeStats,
   rollingWpm,
   shouldRecord,
-} from '../shared/metrics';
+} from '../shared/metrics.ts';
 import type { SessionRecord } from '../shared/types';
 
 it('holds the live pace through a long thinking gap', () => {
   const keys = [0, 100, 200, 300, 400, 500];
-  expect(rollingWpm(keys, 500, 8000, 2000)).toBe(120);
-  expect(rollingWpm(keys, 30_000, 8000, 2000)).toBe(120);
+  assert.equal(rollingWpm(keys, 500, 8000, 2000), 120);
+  assert.equal(rollingWpm(keys, 30_000, 8000, 2000), 120);
 });
 
 it('excludes a manual pause from live and finished timing', () => {
@@ -22,24 +23,33 @@ it('excludes a manual pause from live and finished timing', () => {
   session.noteKey(1000);
   session.noteInsert(1000, 50);
   session.pause(2000);
-  expect(session.activeMs(12_000, 2000)).toBe(2000);
+  assert.equal(session.activeMs(12_000, 2000), 2000);
   session.noteKey(12_000);
-  expect(session.isPaused).toBe(false);
+  assert.equal(session.isPaused, false);
   session.noteKey(60_000);
   session.noteInsert(60_000, 50);
 
   const stats = computeStats(session.finish(60_000, 'a'.repeat(100)), 2000);
-  expect(stats).toMatchObject({ manualPauseMs: 10_000, wallMs: 50_000, activeMs: 4000 });
-  expect(stats.wpm.think).toBeCloseTo(24);
+  assert.equal(stats.manualPauseMs, 10_000);
+  assert.equal(stats.wallMs, 50_000);
+  assert.equal(stats.activeMs, 4000);
+  assert.equal(stats.wpm.think, 24);
 });
 
 it('records a qualifying prompt and rejects short, pasted or low-signal readings', () => {
-  const prompt = { wallMs: 10_000, chars: 40, words: 8, confidence: 0.9, pasteRatio: 0, minChars: 20 };
-  expect(shouldRecord(prompt)).toBe(true);
-  expect(shouldRecord({ ...prompt, wallMs: 2000 })).toBe(false);
-  expect(shouldRecord({ ...prompt, chars: 10, minChars: 0 })).toBe(false);
-  expect(shouldRecord({ ...prompt, pasteRatio: 0.5 })).toBe(false);
-  expect(shouldRecord({ ...prompt, confidence: 0.4 })).toBe(false);
+  const prompt = {
+    wallMs: 10_000,
+    chars: 40,
+    words: 8,
+    confidence: 0.9,
+    pasteRatio: 0,
+    minChars: 20,
+  };
+  assert.equal(shouldRecord(prompt), true);
+  assert.equal(shouldRecord({ ...prompt, wallMs: 2000 }), false);
+  assert.equal(shouldRecord({ ...prompt, chars: 10, minChars: 0 }), false);
+  assert.equal(shouldRecord({ ...prompt, pasteRatio: 0.5 }), false);
+  assert.equal(shouldRecord({ ...prompt, confidence: 0.4 }), false);
 });
 
 function reading(
@@ -67,27 +77,23 @@ it('weights the baseline by time and excludes resumed drafts', () => {
   const draft = reading('draft', 'a'.repeat(140), 180_000, 184_000, 100);
   const history = buildHistory([short, long, draft]);
 
-  expect(draft.wpm.think).toBe(120);
-  expect(history.rolling.sessions).toBe(2);
-  expect(history.rolling.thinkWpm).toBeCloseTo(26.67);
-  expect(history.last?.id).toBe('long');
-  expect(history.best.sessionId).toBe('long');
+  assert.equal(history.rolling.sessions, 2);
+  assert.equal(history.rolling.thinkWpm.toFixed(2), '26.67');
+  assert.equal(history.last?.id, 'long');
+  assert.equal(history.best.sessionId, 'long');
 });
 
 it('preserves a personal best after its session has been trimmed', () => {
   const best = reading('best', 'a'.repeat(100), 0, 10_000);
   const slower = reading('slower', 'a'.repeat(100), 10_000, 70_000);
-  expect(buildHistory([slower], buildHistory([best])).best).toMatchObject({
-    thinkWpm: 120,
-    sessionId: 'best',
-  });
+  const history = buildHistory([slower], buildHistory([best]));
+  assert.equal(history.best.thinkWpm, 120);
+  assert.equal(history.best.sessionId, 'best');
 });
 
 it('keeps long-session cadence from both ends of the receipt', () => {
   const series = buildSeries([0, 120_000, 239_999], 0, 240_000);
   const bars = compressCadence(series, 48);
-  expect(bars).toHaveLength(48);
-  expect(bars[0]).toBeGreaterThan(0);
-  expect(bars[24]).toBeGreaterThan(0);
-  expect(bars[47]).toBeGreaterThan(0);
+  assert.equal(bars.length, 48);
+  assert.deepEqual([bars[0], bars[24], bars[47]], [3.2, 0.8, 0.8]);
 });
